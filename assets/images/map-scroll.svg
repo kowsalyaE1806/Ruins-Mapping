@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120">
+  <defs>
+    <linearGradient id="parchment" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3dfae"/>
+      <stop offset="100%" stop-color="#c9a568"/>
+    </linearGradient>
+  </defs>
+  <rect x="14" y="14" width="332" height="92" rx="10" fill="url(#parchment)" stroke="#7b582c" stroke-width="3"/>
+  <rect x="22" y="22" width="316" height="76" rx="6" fill="none" stroke="#8a6434" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <!-- 3 linked atlas regions -->
+  <g stroke="#5b3d1e" stroke-width="2" fill="none">
+    <rect x="38" y="34" width="76" height="52" rx="4" fill="#e6ca8d"/>
+    <rect x="142" y="34" width="76" height="52" rx="4" fill="#e6ca8d"/>
+    <rect x="246" y="34" width="76" height="52" rx="4" fill="#e6ca8d"/>
+    <path d="M114 60 H142" stroke-dasharray="4 3" stroke="#9b4e1c"/>
+    <path d="M218 60 H246" stroke-dasharray="4 3" stroke="#9b4e1c"/>
+  </g>
+  <circle cx="76" cy="60" r="10" fill="#2c9f6b" opacity="0.85"/>
+  <circle cx="180" cy="60" r="10" fill="#d9822b" opacity="0.85"/>
+  <polygon points="284,46 289,56 300,58 292,65 294,76 284,71 274,76 276,65 268,58 279,56" fill="#c93b2b"/>
+</svg>

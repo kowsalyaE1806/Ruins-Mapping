@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f6c453" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#f6c453" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stone" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6f5a44"/>
+      <stop offset="100%" stop-color="#382c21"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe79e"/>
+      <stop offset="55%" stop-color="#d89831"/>
+      <stop offset="100%" stop-color="#7c4f13"/>
+    </linearGradient>
+    <linearGradient id="jade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7df9c0"/>
+      <stop offset="100%" stop-color="#177e57"/>
+    </linearGradient>
+  </defs>
+  <circle cx="110" cy="110" r="102" fill="url(#glow)"/>
+  <circle cx="110" cy="110" r="84" fill="url(#stone)" stroke="url(#brass)" stroke-width="5"/>
+  <circle cx="110" cy="110" r="72" fill="#1d1713" stroke="#85694b" stroke-width="2" stroke-dasharray="6 4"/>
+  <!-- Ancient archway & map scroll lines -->
+  <path d="M74 146 V96 A36 36 0 0 1 146 96 V146 Z" fill="#2a211b" stroke="#997a57" stroke-width="3"/>
+  <path d="M84 146 V100 A26 26 0 0 1 136 100 V146 Z" fill="#14100d"/>
+  <!-- Compass star -->
+  <polygon points="110,32 119,95 182,110 119,125 110,188 101,125 38,110 101,95" fill="url(#brass)" opacity="0.92"/>
+  <polygon points="110,54 116,98 160,110 116,122 110,166 104,122 60,110 104,98" fill="#4f391f"/>
+  <circle cx="110" cy="110" r="14" fill="url(#jade)" stroke="#ffe79e" stroke-width="3"/>
+  <!-- Vines accent -->
+  <path d="M48 64 Q62 76 58 94 Q68 106 56 122" fill="none" stroke="#45945d" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="58" cy="78" r="4" fill="#5dc279"/>
+  <circle cx="62" cy="108" r="3.5" fill="#5dc279"/>
+  <path d="M172 152 Q158 140 162 122" fill="none" stroke="#45945d" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="164" cy="136" r="4" fill="#5dc279"/>
+</svg>
