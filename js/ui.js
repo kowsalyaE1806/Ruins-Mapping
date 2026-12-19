@@ -92,6 +92,7 @@
       pausedPill: document.getElementById('hud-paused-pill'),
       pauseBtn: document.getElementById('btn-hud-pause'),
       pauseLabel: document.getElementById('hud-pause-label'),
+      audioBtn: document.getElementById('btn-hud-audio'),
       audioLabel: document.getElementById('hud-audio-label'),
     };
 
@@ -156,12 +157,24 @@
       }
       if (pauseBtn) pauseBtn.textContent = text;
       if (hud.audioLabel) hud.audioLabel.textContent = text;
+      if (hud.audioBtn) {
+        const iconOn = hud.audioBtn.querySelector('.icon-sound-on');
+        const iconOff = hud.audioBtn.querySelector('.icon-sound-off');
+        hud.audioBtn.classList.toggle('is-muted', muted);
+        hud.audioBtn.setAttribute('aria-pressed', String(muted));
+        hud.audioBtn.setAttribute('aria-label', muted ? 'Unmute Sound (M)' : 'Mute Sound (M)');
+        if (iconOn) iconOn.classList.toggle('hidden', muted);
+        if (iconOff) iconOff.classList.toggle('hidden', !muted);
+      }
     }
 
     function toggleAudio() {
       RM.audio.unlock();
-      RM.audio.toggleMute();
+      const muted = RM.audio.toggleMute();
       updateAudioLabels();
+      if (!muted) {
+        RM.audio.playSfx('uiClick');
+      }
     }
 
     function updateHud(data) {

@@ -63,17 +63,24 @@
       return this.muted;
     }
 
-    toggleMute() {
-      this.muted = !this.muted;
+    setMuted(muted) {
+      this.muted = Boolean(muted);
       try {
         global.localStorage.setItem('ruins_mapping_muted', String(this.muted));
       } catch (e) {
         // Ignore storage unavailability
       }
       if (this.masterGain && this.ctx) {
-        this.masterGain.gain.setTargetAtTime(this.muted ? 0 : 0.72, this.ctx.currentTime, 0.03);
+        const now = this.ctx.currentTime;
+        this.masterGain.gain.cancelScheduledValues(now);
+        this.masterGain.gain.setValueAtTime(this.masterGain.gain.value, now);
+        this.masterGain.gain.linearRampToValueAtTime(this.muted ? 0 : 0.72, now + 0.025);
       }
       return this.muted;
+    }
+
+    toggleMute() {
+      return this.setMuted(!this.muted);
     }
 
     setMusicMode(mode) {

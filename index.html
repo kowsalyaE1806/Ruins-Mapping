@@ -117,9 +117,6 @@
         </div>
 
         <div class="hud-group hud-right">
-          <button id="btn-hud-audio" class="btn btn-icon" title="Toggle Sound (M)" aria-label="Toggle Sound">
-            <span id="hud-audio-label">Sound: On</span>
-          </button>
           <button id="btn-hud-restart" class="btn btn-icon" title="Restart Level (R)">
             Restart
           </button>
@@ -139,6 +136,24 @@
             </svg>
             <span id="hud-pause-label">Pause</span>
             <kbd class="hud-key-hint" aria-hidden="true">P</kbd>
+          </button>
+          <button
+            id="btn-hud-audio"
+            class="btn btn-icon hud-audio-btn"
+            title="Mute / Unmute All Sound (M)"
+            aria-label="Mute Sound (M)"
+            aria-pressed="false"
+          >
+            <svg class="hud-audio-icon icon-sound-on" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+              <path d="M2 6h3l4-3.2v10.4L5 10H2z" fill="currentColor" />
+              <path d="M11.2 5.2a4 4 0 0 1 0 5.6M13 3.4a6.5 6.5 0 0 1 0 9.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <svg class="hud-audio-icon icon-sound-off hidden" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+              <path d="M2 6h3l4-3.2v10.4L5 10H2z" fill="currentColor" opacity="0.65" />
+              <path d="M11 5.5l3.5 5M14.5 5.5l-3.5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            </svg>
+            <span id="hud-audio-label">Sound: On</span>
+            <kbd class="hud-key-hint" aria-hidden="true">M</kbd>
           </button>
         </div>
       </header>

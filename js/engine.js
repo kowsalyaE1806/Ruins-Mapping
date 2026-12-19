@@ -87,7 +87,7 @@
           return;
         }
 
-        if (code === 'KeyM') {
+        if (code === 'KeyM' && !e.repeat) {
           if (this.callbacks.onToggleMute) this.callbacks.onToggleMute();
           return;
         }
