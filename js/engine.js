@@ -70,10 +70,13 @@
             }
             return;
           }
+          if (e.repeat) return;
           if (this.gameState === RM.GAME_STATES.PLAYING) {
+            if (RM.audio) RM.audio.playSfx('uiClick');
             this.pause();
             return;
           } else if (this.gameState === RM.GAME_STATES.PAUSED) {
+            if (RM.audio) RM.audio.playSfx('uiClick');
             this.resume();
             return;
           }
@@ -151,12 +154,21 @@
       }
       this._startLoop();
       this._emitHud();
+      if (this.callbacks.onStateChange) this.callbacks.onStateChange(this.gameState);
     }
 
     restartLevel() {
       this.keys.clear();
       this.clearVirtualInput();
       this.startLevel(this.currentLevelIndex);
+    }
+
+    togglePause() {
+      if (this.gameState === RM.GAME_STATES.PLAYING) {
+        this.pause();
+      } else if (this.gameState === RM.GAME_STATES.PAUSED) {
+        this.resume();
+      }
     }
 
     pause() {

@@ -89,6 +89,9 @@
       exitBadge: document.getElementById('hud-exit-badge'),
       score: document.getElementById('hud-score'),
       timer: document.getElementById('hud-timer'),
+      pausedPill: document.getElementById('hud-paused-pill'),
+      pauseBtn: document.getElementById('btn-hud-pause'),
+      pauseLabel: document.getElementById('hud-pause-label'),
       audioLabel: document.getElementById('hud-audio-label'),
     };
 
@@ -118,9 +121,24 @@
       Object.values(overlays).forEach((el) => el.classList.add('hidden'));
     }
 
+    function updatePauseButton(isPaused) {
+      if (!hud.pauseBtn) return;
+      const pauseIcon = hud.pauseBtn.querySelector('.icon-pause');
+      const playIcon = hud.pauseBtn.querySelector('.icon-play');
+      hud.pauseBtn.classList.toggle('is-paused', isPaused);
+      hud.pauseBtn.setAttribute('aria-pressed', String(isPaused));
+      hud.pauseBtn.setAttribute('aria-label', isPaused ? 'Resume Game (P)' : 'Pause Game (P)');
+      if (hud.pauseLabel) hud.pauseLabel.textContent = isPaused ? 'Resume' : 'Pause';
+      if (pauseIcon) pauseIcon.classList.toggle('hidden', isPaused);
+      if (playIcon) playIcon.classList.toggle('hidden', !isPaused);
+      if (hud.pausedPill) hud.pausedPill.classList.toggle('hidden', !isPaused);
+    }
+
     function syncOverlaysFromState(state) {
       hideAllOverlays();
-      if (state === RM.GAME_STATES.PAUSED) {
+      const isPaused = state === RM.GAME_STATES.PAUSED;
+      updatePauseButton(isPaused);
+      if (isPaused) {
         overlays.pause.classList.remove('hidden');
       } else if (state === RM.GAME_STATES.MENU) {
         showScreen('title');
@@ -330,9 +348,12 @@
       engine.restartLevel();
     });
     document.getElementById('btn-hud-pause').addEventListener('click', () => {
+      if (!modalInstructions.classList.contains('hidden')) {
+        closeInstructions();
+        return;
+      }
       RM.audio.playSfx('uiClick');
-      if (engine.gameState === RM.GAME_STATES.PAUSED) engine.resume();
-      else engine.pause();
+      engine.togglePause();
     });
 
     // Wire Pause Overlay buttons

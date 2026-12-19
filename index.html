@@ -112,6 +112,7 @@
           <div class="hud-pill stat-pill">
             <span class="hud-label">Time</span>
             <strong id="hud-timer">00:00</strong>
+            <span id="hud-paused-pill" class="hud-paused-badge hidden">Paused</span>
           </div>
         </div>
 
@@ -122,8 +123,22 @@
           <button id="btn-hud-restart" class="btn btn-icon" title="Restart Level (R)">
             Restart
           </button>
-          <button id="btn-hud-pause" class="btn btn-primary btn-sm" title="Pause Game (P / Esc)">
-            Pause
+          <button
+            id="btn-hud-pause"
+            class="btn btn-primary btn-sm hud-pause-btn"
+            title="Pause / Resume Game (P or Esc)"
+            aria-label="Pause Game (P)"
+            aria-pressed="false"
+          >
+            <svg class="hud-pause-icon icon-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+              <rect x="3" y="2.5" width="3.5" height="11" rx="1" fill="currentColor" />
+              <rect x="9.5" y="2.5" width="3.5" height="11" rx="1" fill="currentColor" />
+            </svg>
+            <svg class="hud-pause-icon icon-play hidden" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+              <polygon points="4,2.5 13.5,8 4,13.5" fill="currentColor" />
+            </svg>
+            <span id="hud-pause-label">Pause</span>
+            <kbd class="hud-key-hint" aria-hidden="true">P</kbd>
           </button>
         </div>
       </header>
@@ -156,6 +171,7 @@
               <p class="eyebrow">Expedition Paused</p>
               <h2>Take a Breather</h2>
               <p class="overlay-sub">Review your route on the expedition map or adjust controls.</p>
+              <p class="pause-shortcut-hint">Press <kbd>P</kbd>, <kbd>Esc</kbd>, or click the HUD icon to resume</p>
               <div class="overlay-actions">
                 <button id="btn-pause-resume" class="btn btn-primary">Resume Game</button>
                 <button id="btn-pause-restart" class="btn btn-secondary">Restart Level</button>
