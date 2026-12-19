@@ -24,11 +24,19 @@
     <!-- TITLE SCREEN -->
     <section id="screen-title" class="screen active" aria-label="Main Menu">
       <div class="title-card panel-stone">
-        <div class="emblem-wrap">
-          <img src="assets/images/emblem.svg" alt="Ruins Mapping Compass Crest" class="emblem-img" />
-        </div>
-        <p class="eyebrow">2D Ancient Expedition</p>
-        <h1 class="game-title">RUINS MAPPING</h1>
+        <header class="title-header">
+          <div class="emblem-wrap">
+            <span class="emblem-ring" aria-hidden="true"></span>
+            <img src="assets/images/emblem.svg" alt="Ruins Mapping Compass Crest" class="emblem-img" />
+          </div>
+          <p class="eyebrow title-eyebrow">2D Ancient Expedition</p>
+          <h1 class="game-title">RUINS MAPPING</h1>
+          <div class="title-divider" aria-hidden="true">
+            <span class="divider-line"></span>
+            <span class="divider-gem"></span>
+            <span class="divider-line"></span>
+          </div>
+        </header>
         <p class="game-subtitle">
           Explore forgotten sanctuaries, uncover secret corridors, solve stone seal puzzles, and
           piece together the Ancient Atlas.
@@ -42,8 +50,8 @@
             <span>Level Selection</span>
           </button>
           <div class="menu-row">
-            <button id="btn-instructions" class="btn btn-ghost">
-              <span>Instructions</span>
+            <button id="btn-instructions" class="btn btn-ghost" aria-haspopup="dialog" aria-controls="modal-instructions">
+              <span>How to Play</span>
             </button>
             <button id="btn-title-audio" class="btn btn-ghost" aria-pressed="false">
               <span>Sound: On</span>
@@ -151,7 +159,7 @@
               <div class="overlay-actions">
                 <button id="btn-pause-resume" class="btn btn-primary">Resume Game</button>
                 <button id="btn-pause-restart" class="btn btn-secondary">Restart Level</button>
-                <button id="btn-pause-instructions" class="btn btn-ghost">Instructions</button>
+                <button id="btn-pause-instructions" class="btn btn-ghost">How to Play</button>
                 <button id="btn-pause-audio" class="btn btn-ghost">Sound: On</button>
                 <div class="menu-row">
                   <button id="btn-pause-levels" class="btn btn-ghost">Level Select</button>
@@ -277,16 +285,49 @@
       </main>
     </section>
 
-    <!-- INSTRUCTIONS MODAL (Accessible from Menu & Pause) -->
-    <div id="modal-instructions" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Game Instructions">
+    <!-- HOW TO PLAY MODAL (Accessible from Start Screen & Pause) -->
+    <div
+      id="modal-instructions"
+      class="modal-backdrop hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-labelledby="modal-howto-title"
+    >
       <div class="modal-card panel-stone">
         <header class="modal-header">
           <div>
             <p class="eyebrow">Cartographer Field Guide</p>
-            <h2>How to Play Ruins Mapping</h2>
+            <h2 id="modal-howto-title">How to Play — Ruins Mapping</h2>
           </div>
-          <button id="btn-close-instructions" class="btn btn-ghost btn-sm">Close</button>
+          <button id="btn-close-instructions" class="btn btn-ghost btn-sm" aria-label="Close How to Play">
+            ✕ Close
+          </button>
         </header>
+
+        <div class="howto-steps" aria-label="Quick Expedition Summary">
+          <div class="howto-step">
+            <span class="step-badge">1</span>
+            <div>
+              <strong>Explore &amp; Reveal</strong>
+              <p>Chart dark temple halls and walk into cracked moss walls to uncover hidden routes.</p>
+            </div>
+          </div>
+          <div class="howto-step">
+            <span class="step-badge">2</span>
+            <div>
+              <strong>Solve Stone Puzzles</strong>
+              <p>Pull rune levers and slide monolith blocks onto Heavy Plates to unseal gates.</p>
+            </div>
+          </div>
+          <div class="howto-step">
+            <span class="step-badge">3</span>
+            <div>
+              <strong>Collect &amp; Escape</strong>
+              <p>Gather every glowing Map Fragment to awaken the Exit Portal across all 3 sectors.</p>
+            </div>
+          </div>
+        </div>
 
         <div class="instructions-grid">
           <div class="instr-block">

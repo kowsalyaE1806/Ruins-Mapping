@@ -266,14 +266,25 @@
       overlays.victory.classList.remove('hidden');
     }
 
+    let lastModalTrigger = null;
+
     function openInstructions() {
       RM.audio.playSfx('uiClick');
+      lastModalTrigger = document.activeElement;
       modalInstructions.classList.remove('hidden');
+      modalInstructions.setAttribute('aria-hidden', 'false');
+      const closeBtn = document.getElementById('btn-close-instructions');
+      if (closeBtn) closeBtn.focus();
     }
 
     function closeInstructions() {
       RM.audio.playSfx('uiClick');
       modalInstructions.classList.add('hidden');
+      modalInstructions.setAttribute('aria-hidden', 'true');
+      if (lastModalTrigger && typeof lastModalTrigger.focus === 'function') {
+        lastModalTrigger.focus();
+      }
+      lastModalTrigger = null;
     }
 
     // Wire Title Screen buttons
@@ -296,8 +307,13 @@
       showScreen('title');
     });
 
-    // Wire Instructions Modal buttons
+    // Wire Instructions / How to Play Modal buttons
     document.getElementById('btn-close-instructions').addEventListener('click', closeInstructions);
+    modalInstructions.addEventListener('click', (e) => {
+      if (e.target === modalInstructions) {
+        closeInstructions();
+      }
+    });
     document.getElementById('btn-instructions-play').addEventListener('click', () => {
       closeInstructions();
       if (screens.title.classList.contains('active')) {

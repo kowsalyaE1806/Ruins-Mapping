@@ -64,8 +64,10 @@
         }
 
         if (code === 'Escape' || code === 'KeyP') {
-          if (code === 'Escape' && this.callbacks.isModalOpen && this.callbacks.isModalOpen()) {
-            if (this.callbacks.onCloseModal) this.callbacks.onCloseModal();
+          if (this.callbacks.isModalOpen && this.callbacks.isModalOpen()) {
+            if (code === 'Escape' && this.callbacks.onCloseModal) {
+              this.callbacks.onCloseModal();
+            }
             return;
           }
           if (this.gameState === RM.GAME_STATES.PLAYING) {
