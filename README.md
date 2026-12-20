@@ -54,3 +54,4 @@ Ruins-Mapping/
 4. Your live site will publish at `https://<username>.github.io/Ruins-Mapping/`.
 Objective: Collect all Ancient Atlas fragments and avoid temple traps
 Controls: Use Arrow keys or WASD to move and push blocks.
+Tip: Time your movements carefully around temple sentinels.
