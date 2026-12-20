@@ -1,3 +1,4 @@
+// Canvas rendering pipeline for tiles, player, and effects
 (function (global) {
   'use strict';
 
