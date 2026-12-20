@@ -12,3 +12,4 @@ The codebase uses classic ordered `<script defer>` files under a single `window.
 - `js/renderer.js`: 60fps Canvas 2D renderer handling tile rendering, conduit lines linking switches to doors/bridges, smooth door/bridge transitions, explorer animations, radial lantern & torch illumination, particle bursts, and the live fog-of-war **Expedition Minimap**.
 - `js/engine.js`: `requestAnimationFrame` delta-time loop, X/Y separated collision with corner-nudge doorway assist, block-pushing physics, trap cycles, projectile interception, fog discovery, `localStorage` best-score/star persistence, and level transitions.
 - `js/ui.js`: Manages the Title screen, 3-card Level Selection screen, Instructions modal, live HUD, Pause/Level-Complete/Game-Over/Victory overlays, and optional touch controls.
+## Rendering: 60fps requestAnimationFrame HTML5 Canvas loop.
