@@ -1,3 +1,4 @@
+2. // Procedural Web Audio sound effects synthesizer
 (function (global) {
   'use strict';
 
