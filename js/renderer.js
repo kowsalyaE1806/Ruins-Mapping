@@ -1133,3 +1133,4 @@
 
   RM.GameRenderer = GameRenderer;
 })(window);
+// End of 2D canvas drawing and visual effect routines
