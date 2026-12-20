@@ -1,3 +1,4 @@
+// HUD, modals, and screen transition handlers
 (function (global) {
   'use strict';
 
