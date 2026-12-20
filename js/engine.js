@@ -1186,3 +1186,4 @@
 
   RM.GameEngine = GameEngine;
 })(window);
+// End of core game loop and collision state updates
