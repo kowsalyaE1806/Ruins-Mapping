@@ -1,3 +1,4 @@
+// Global game constants, tile IDs, and color palettes
 (function (global) {
   'use strict';
 
