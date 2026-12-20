@@ -492,7 +492,7 @@ kbd {
 /* GAMEPLAY SCREEN & HUD */
 #screen-game {
   flex-direction: column;
-  padding: 10px 16px 14px;
+  padding: 10px 12px 14px;
   gap: 10px;
 }
 
@@ -501,10 +501,10 @@ kbd {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 8px;
-  width: min(1240px, 100%);
+  gap: 7px;
+  width: min(1256px, 100%);
   margin: 0 auto;
-  padding: 7px 12px;
+  padding: 6px 11px;
   background: rgba(25, 20, 17, 0.94);
   border: 1.5px solid #7d5f37;
   border-radius: 12px;
@@ -514,26 +514,26 @@ kbd {
 .hud-group {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   flex-wrap: wrap;
 }
 
 .hud-pill {
   display: flex;
   align-items: center;
-  gap: 7px;
-  padding: 4px 9px;
+  gap: 6px;
+  padding: 4px 8px;
   background: rgba(14, 11, 10, 0.65);
   border: 1px solid rgba(183, 139, 74, 0.25);
   border-radius: 8px;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   white-space: nowrap;
 }
 
 .hud-label {
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   color: var(--text-muted);
 }
 
@@ -739,6 +739,11 @@ kbd {
   font-size: 0.9rem;
   line-height: 1.48;
   color: var(--text-muted);
+}
+
+.lc-moves-note {
+  margin: -6px 0 12px;
+  font-size: 0.84rem;
 }
 
 .stars-display {

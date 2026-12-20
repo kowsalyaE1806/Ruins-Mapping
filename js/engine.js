@@ -242,6 +242,8 @@
         time: 0,
         elapsed: 0,
         score: 0,
+        distanceMoved: 0,
+        moves: 0,
         damagedThisLevel: false,
         secretsDiscovered: 0,
         openedMechanisms: new Set(),
@@ -406,6 +408,8 @@
       const speed = RM.PLAYER_CONFIG.SPEED;
       const dx = ix * speed * dt;
       const dy = iy * speed * dt;
+      const prevX = p.x;
+      const prevY = p.y;
 
       let pushedBlock = null;
       let pushAxis = null;
@@ -424,6 +428,12 @@
           pushedBlock = hitY;
           pushAxis = { dx: 0, dy: Math.sign(dy) };
         }
+      }
+
+      const movedDist = Math.hypot(p.x - prevX, p.y - prevY);
+      if (movedDist > 0) {
+        s.distanceMoved += movedDist;
+        s.moves = Math.floor((s.distanceMoved + T * 0.5) / T);
       }
 
       // Block pushing logic
@@ -1041,6 +1051,7 @@
         noDamageBonus,
         finalScore: finalLevelScore,
         elapsed: s.elapsed,
+        moves: s.moves,
         stars,
         secrets: s.secretsDiscovered,
         gemsCollected: s.gems.filter((g) => g.collected).length,
@@ -1166,6 +1177,7 @@
         maxHealth: s.player.maxHealth,
         score: s.score,
         elapsed: s.elapsed,
+        moves: s.moves,
         exitUnlocked: s.exitUnlocked,
       });
     }

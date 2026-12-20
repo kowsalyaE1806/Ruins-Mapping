@@ -88,6 +88,7 @@
       fragments: document.getElementById('hud-fragments'),
       exitBadge: document.getElementById('hud-exit-badge'),
       score: document.getElementById('hud-score'),
+      moves: document.getElementById('hud-moves'),
       timer: document.getElementById('hud-timer'),
       pausedPill: document.getElementById('hud-paused-pill'),
       pauseBtn: document.getElementById('btn-hud-pause'),
@@ -181,6 +182,7 @@
       hud.levelName.textContent = `${data.levelId}. ${data.levelName}`;
       hud.fragments.textContent = `${data.fragmentsCollected} / ${data.fragmentsTotal}`;
       hud.score.textContent = String(data.score);
+      if (hud.moves) hud.moves.textContent = String(data.moves || 0);
       hud.timer.textContent = formatTime(data.elapsed);
 
       if (data.exitUnlocked) {
@@ -271,6 +273,8 @@
       hideAllOverlays();
       document.getElementById('lc-title').textContent = `Level ${summary.level.id}: ${summary.level.name}`;
       document.getElementById('lc-stars').textContent = renderStars(summary.stars);
+      const lcMoves = document.getElementById('lc-moves');
+      if (lcMoves) lcMoves.textContent = String(summary.moves || 0);
       document.getElementById('lc-base-score').textContent = String(summary.baseScore);
       document.getElementById('lc-time-bonus').textContent = `+${summary.timeBonus}`;
       document.getElementById('lc-nodmg-bonus').textContent = `+${summary.noDamageBonus}`;
