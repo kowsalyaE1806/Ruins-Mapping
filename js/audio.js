@@ -252,3 +252,4 @@
 
   RM.audio = new AudioEngine();
 })(window);
+// End of Web Audio procedural sound synthesis module
