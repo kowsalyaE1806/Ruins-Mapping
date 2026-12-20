@@ -1,3 +1,4 @@
+## Status: Verified and tested across desktop browsers.
 # Ruins Mapping — Architecture & Design Guide
 
 ## Core Architecture
