@@ -1,3 +1,4 @@
+// Core game loop and state management for Ruins Mapping
 (function (global) {
   'use strict';
 
