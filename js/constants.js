@@ -99,3 +99,4 @@
     VICTORY: 'VICTORY',
   };
 })(window);
+// End of global configuration constants and color definitions
