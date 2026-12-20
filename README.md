@@ -57,3 +57,4 @@ Controls: Use Arrow keys or WASD to move and push blocks.
 Tip: Time your movements carefully around temple sentinels.
 Built with: Pure HTML5 Canvas, CSS3, and Vanilla JavaScript (Zero dependencies).
 Completion Bonus: Finish stages with fewer moves to earn faster rank records.
+Project Structure: Organized into modular js/, css/, and docs/ directories.
