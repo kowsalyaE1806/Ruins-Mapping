@@ -1,3 +1,4 @@
+// Temple level layouts, traps, and puzzle configurations
 (function (global) {
   'use strict';
 
