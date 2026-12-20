@@ -490,3 +490,4 @@
     },
   ];
 })(window);
+// End of temple stage definitions and puzzle grid data
