@@ -2,11 +2,13 @@
 
 **Ruins Mapping** is a polished, zero-dependency HTML5 / CSS3 / JavaScript 2D ancient ruins exploration adventure game. Explore forgotten temples, discover hidden vine passages, solve rune switch and push-block puzzles, evade traps and sentinels, collect missing map fragments, and chart the complete Ancient Atlas.
 
-## Levels (3 Handcrafted Temple Sectors)
+## Levels (5 Handcrafted Temple Sectors)
 
 1. **Level 1 – Ancient Entrance**: Introduces movement, carved stone lore tablets, spike traps, an amber gate lever, a hidden moss corridor, and 3 map fragments.
 2. **Level 2 – Hidden Chambers**: Introduces pushable stone monoliths, heavy pressure plates, extendable chasm bridges, gargoyle dart traps, multi-gate rune locks, a secret underground vault, and 4 map fragments.
 3. **Level 3 – Lost Ruins**: Combines sweeping bronze saw-blades, patrolling cursed sentinels, twin secret catacomb passages, a dart-shielding block puzzle, and the **Tri-Seal Relic Sanctum** (Sun, Moon, and Star seals) guarding the final map piece and Grand Exit.
+4. **Level 4 – Sunken Vaults**: Features flooded temple aqueducts, twin chasm causeways controlled by pressure plates, dual Amber and Cyan rune levers, gargoyle dart corridors, patrolling sentinels, and 4 map fragments.
+5. **Level 5 – Celestial Citadel**: The ultimate temple gauntlet combining starlight chasm bridges, secret catacomb passages, dual sweeping saw-blades, patrolling sentinels, rapid dart traps, and the **Three Celestial Seals** (Sun, Moon, and Star) guarding the Crown of the Atlas.
 
 ## Controls
 
@@ -35,7 +37,7 @@ Ruins-Mapping/
 ├── js/
 │   ├── constants.js         # Tile IDs, palette, scoring, and config
 │   ├── audio.js             # Web Audio API music & SFX synthesizer
-│   ├── levels.js            # Exact 3 temple levels and puzzle definitions
+│   ├── levels.js            # All 5 temple levels and puzzle definitions
 │   ├── renderer.js          # 2D Canvas renderer, lighting, particles & minimap
 │   ├── engine.js            # 60fps loop, physics, collision, puzzles & traps
 │   └── ui.js                # Screen routing, HUD bindings, progress storage
@@ -44,20 +46,3 @@ Ruins-Mapping/
 │   └── audio/               # PCM WAV sound cues & audio documentation
 └── docs/
     └── ARCHITECTURE.md      # Technical architecture & level puzzle guide
-```
-
-## Deploying to GitHub Pages
-
-1. Push the `Ruins-Mapping` repository to GitHub.
-2. Open your repository **Settings → Pages**.
-3. Under **Build and deployment**, set Source to **Deploy from a branch**, select **`main`** (and **`/ (root)`**), and click **Save**.
-4. Your live site will publish at `https://<username>.github.io/Ruins-Mapping/`.
-Objective: Collect all Ancient Atlas fragments and avoid temple traps
-Controls: Use Arrow keys or WASD to move and push blocks.
-Tip: Time your movements carefully around temple sentinels.
-Built with: Pure HTML5 Canvas, CSS3, and Vanilla JavaScript (Zero dependencies).
-Completion Bonus: Finish stages with fewer moves to earn faster rank records.
-Project Structure: Organized into modular js/, css/, and docs/ directories.
-Offline Support: Runs directly in any modern browser with zero backend setup.
-Release Version: v1.0 - Complete playable build.
-Project Status: Finalized, tested, and verified for release.
